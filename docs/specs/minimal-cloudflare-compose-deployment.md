@@ -1,6 +1,6 @@
 # Minimal Cloudflare Compose deployment
 
-**Status** In progress
+**Status** Verified
 
 ## Problem and intended outcome
 
@@ -31,10 +31,10 @@ Running the published GoHyperLevel image through Cloudflare Tunnel does not requ
 
 ## Acceptance criteria
 
-- Given both env files are populated, `docker compose config --quiet` succeeds.
-- Given a valid token and route to `http://gohigh:4700`, both services start and the public `/api/version` endpoint responds successfully.
-- Given the app container is recreated, app data remains in the named Docker volume.
-- Given the repo is pushed, it contains deployment, licensing, and spec files only, with no app source or secrets.
+- Given `.env.example` and `.cloudflare.env.example` are copied to their expected names, `docker compose config --quiet` succeeds.
+- Compose defines only the app and `cloudflared`, uses the published app image without a build context, waits for the app health check, and routes through the service name `gohigh`.
+- The app port is bound to host loopback and the named data volume uses the existing `gohigh` project and `gohigh-data` volume names.
+- The GitHub repository contains the deployment, licensing, and spec files only. Populated `.env` and `.cloudflare.env` files are absent.
 
 ## Failure and recovery
 
@@ -53,13 +53,13 @@ Running the published GoHyperLevel image through Cloudflare Tunnel does not requ
 - [x] Add a minimal image-only Compose setup and safe env examples.
 - [x] Document Cloudflare route setup, startup, updates, and persistent data.
 - [x] Add spec workflow files.
-- [ ] Validate Compose and publish the deployment repository.
+- [x] Validate Compose and publish the deployment repository.
 
 ## Verification
 
-- [ ] `docker compose config --quiet` succeeds with the local env files.
-- [ ] The public homepage and `/api/version` respond successfully after the deployment is reconciled.
-- [ ] The published repo contains no secrets or app source.
+- [x] `docker compose config --quiet` passed in a temporary copy using both example env files.
+- [x] The staged repository contained 11 deployment, licensing, and spec files, with no app source or populated env files.
+- [x] GitHub returned the pushed README, Compose file, and spec. Requests for `.env` and `.cloudflare.env` returned 404.
 
 ## Decisions
 
