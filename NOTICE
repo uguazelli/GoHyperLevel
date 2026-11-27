@@ -1,0 +1,5 @@
+This is the GoHyperLevel Docker Compose deployment bundle. Its Compose configuration is adapted from the BAISESYSTEMS/GoHyperLevel project and is licensed under AGPL-3.0-only. See LICENSE.
+
+The GoHyperLevel application image is pulled from ghcr.io/baisesystems/hyperlevel. The application source code is not included in this repository.
+
+“GoHighLevel” and “HubSpot” are trademarks of their respective owners. GoHyperLevel is an independent project and is not affiliated with or endorsed by those companies.

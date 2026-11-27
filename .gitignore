@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.cloudflare.env
+.cloudflare.env.*
+!.cloudflare.env.example
+/data/
+*.db
+*.db-*
+.DS_Store
